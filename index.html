@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Productivity Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+   
+<aside class="sidebar">
+
+    <h2>🎓 Student Dashboard</h2>
+
+    <nav>
+        <a href="#dashboard" class="active">
+            🏠 Dashboard
+        </a>
+
+        <a href="#tasks">
+            📋 My Tasks
+        </a>
+
+        <a href="#attendance">
+            📊 Attendance
+        </a>
+
+        <a href="#study">
+            📚 Study Planner
+        </a>
+        <!-- WEEKLY STUDY CHART -->
+
+        <a href="#notes">
+            📝 Notes
+        </a>
+
+        <a href="#settings">
+            ⚙️ Settings
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        Student Productivity Dashboard
+    </div>
+
+</aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Welcome Section -->
+        <header>
+            
+<header class="dashboard-header">
+
+    <div class="welcome-text">
+        <p class="date" id="currentDate"></p>
+
+        <h1 id="greeting">Welcome back! 👋</h1>
+
+        <p>Let's make today productive.</p>
+    </div>
+    <div class="live-clock">
+    <h2 id="liveClock">00:00:00</h2>
+    <p id="liveDate"></p>
+</div>
+
+    <div class="header-actions">
+        
+<div class="notification-wrapper">
+
+    <button class="notification-bell" onclick="toggleNotifications()">
+        🔔
+        <span id="notificationCount">0</span>
+    </button>
+
+    <div class="notification-dropdown" id="notificationDropdown">
+        <h3>Notifications</h3>
+
+        <div id="notificationMessages">
+            <p>No new notifications.</p>
+        </div>
+    </div>
+
+</div>
+
+</div>
+
+        <button id="themeToggle" type="button" onclick="toggleTheme()">
+            🌙 Dark Mode
+        </button>
+
+        <div class="profile">
+            <span>👩‍🎓</span>
+            <div>
+                <strong>Student</strong>
+                <p>My Workspace</p>
+            </div>
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- DAILY MOTIVATION -->
+
+<div class="content-box motivation-box">
+    <h2 id="greeting">Welcome!</h2>
+
+    <p id="motivationalQuote">
+        Small steps every day lead to big results.
+    </p>
+</div>
+
+
+            <div class="profile">
+                <span>👩🏻‍🎓</span>
+                <p>My Profile</p>
+            </div>
+        </header>
+
+        <!-- Dashboard Cards -->
+        <section class="dashboard-cards">
+
+            <div class="card">
+                <p>Total Assignments</p>
+                <h2 id="totalAssignments">0</h2>
+                <span>All your tasks</span>
+            </div>
+
+            <div class="card">
+                <p>Completed Tasks</p>
+                <h2 id="completedTasks">0</h2>
+                <span>Tasks completed</span>
+            </div>
+
+            <div class="card">
+                <p>Pending Tasks</p>
+                <h2 id="pendingTasks">0</h2>
+                <span>Tasks remaining</span>
+            </div>
+
+            
+<div class="card">
+    <p>Study Hours</p>
+    <h2 id="studyHours">0 hrs 0 mins</h2>
+    <span>Today's study time</span>
+</div>
+
+
+            <div class="card">
+                <p>Overall Attendance</p>
+                <h2 id="overallAttendance">0%</h2>
+                <span>Target: 75%</span>
+            </div>
+
+        </section>
+
+        <!-- Attendance Tracker -->
+        <section class="attendance-section">
+
+            <h2>Attendance Tracker</h2>
+
+            <div class="attendance-input">
+
+                <input
+                    type="text"
+                    id="subjectName"
+                    placeholder="Enter subject name">
+
+                <input
+                    type="number"
+                    id="totalClasses"
+                    placeholder="Total classes"
+                    min="1">
+
+                <input
+                    type="number"
+                    id="attendedClasses"
+                    placeholder="Classes attended"
+                    min="0">
+
+                <button onclick="addAttendance()">
+                    Add Subject
+                </button>
+
+            </div>
+
+            <div id="attendanceList"></div>
+
+        </section>
+
+<!-- DASHBOARD INSIGHTS -->
+
+<section class="content-grid activity-deadline-grid">
+
+    <!-- Weekly Study Progress -->
+    <div class="content-box" id="weeklyProgress">
+        <h2>📈 Weekly Study Progress</h2>
+        <p>Your daily study time this week</p>
+
+        <div class="weekly-chart" id="weeklyChart">
+            <p>Study data will appear here.</p>
+        </div>
+    </div>
+
+    <!-- Assignment Overview -->
+    <div class="content-box" id="assignmentChartSection">
+        <h2>📊 Assignment Overview</h2>
+        <p>Track your completed and pending assignments.</p>
+
+        <div class="assignment-chart">
+
+            <div class="progress-item">
+                <span>Completed</span>
+                <div class="progress-track">
+                    <div id="completedBar"></div>
+                </div>
+                <strong id="completedCount">0</strong>
+            </div>
+
+            <div class="progress-item">
+                <span>Pending</span>
+                <div class="progress-track">
+                    <div id="pendingBar"></div>
+                </div>
+                <strong id="pendingCount">0</strong>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="content-box" id="recentActivity">
+        <h2>🕒 Recent Activity</h2>
+        <p>Your latest dashboard updates.</p>
+
+        <div id="activityList">
+            <p>No recent activity yet.</p>
+        </div>
+    </div>
+
+    <!-- Deadline Notifications -->
+    <div class="content-box" id="deadlineNotifications">
+        <h2>🔔 Deadline Notifications</h2>
+        <p>Keep track of your upcoming deadlines.</p>
+
+        <div id="notificationList">
+            <p>No notifications right now.</p>
+        </div>
+    </div>
+
+</section>
+
+
+        <!-- Lower Sections -->
+        <section class="content-grid">
+
+            <!-- Today's Tasks -->
+            <div class="content-box">
+
+                <h2>Today's Tasks</h2>
+
+                
+<div class="task-input">
+
+    <input
+        type="text"
+        id="taskInput"
+        placeholder="Enter assignment name">
+
+    <input
+        type="date"
+        id="taskDate">
+
+    <select id="taskPriority">
+        <option value="Low">Low Priority</option>
+        <option value="Medium" selected>Medium Priority</option>
+        <option value="High">High Priority</option>
+    </select>
+
+    <button onclick="addTask()">Add Assignment</button>
+    
+
+</div>
+
+<!-- TASK SEARCH AND FILTER -->
+
+<div class="task-filters">
+
+    <input
+        type="text"
+        id="taskSearch"
+        placeholder="Search assignments..."
+        oninput="displayTasks()"
+    >
+
+    <select id="priorityFilter" onchange="displayTasks()">
+        <option value="All">All Priorities</option>
+        <option value="High">High Priority</option>
+        <option value="Medium">Medium Priority</option>
+        <option value="Low">Low Priority</option>
+    </select>
+
+    <select id="statusFilter" onchange="displayTasks()">
+        <option value="All">All Tasks</option>
+        <option value="Pending">Pending</option>
+        <option value="Completed">Completed</option>
+    </select>
+    <select id="sortTasks" onchange="displayTasks()">
+    <option value="default">Default Order</option>
+    <option value="dateAsc">Due Date (Earliest First)</option>
+    <option value="dateDesc">Due Date (Latest First)</option>
+    <option value="priority">Priority (High to Low)</option>
+    <option value="name">Name (A-Z)</option>
+</select>
+
+</div>
+
+<div id="taskList"></div>
+
+
+
+                <div id="taskList"></div>
+
+            </div>
+
+            <!-- Study Schedule -->
+            <div class="content-box">
+
+                <h2>Study Schedule</h2>
+
+                <div class="schedule">
+                    <span>09:00 AM</span>
+                    <p>Python Programming</p>
+                </div>
+
+                <div class="schedule">
+                    <span>11:00 AM</span>
+                    <p>Database Management</p>
+                </div>
+
+                <div class="schedule">
+                    <span>02:00 PM</span>
+                    <p>Web Development</p>
+                </div>
+
+<!-- Study Timer -->
+
+<!-- Study Timer -->
+<div class="content-box study-timer">
+
+    <h2>Study Timer ⏱️</h2>
+
+    <p>Focus on your studies!</p>
+
+    <div class="timer-display">
+        <h1 id="timer">25:00</h1>
+    </div>
+
+    <p id="timerStatus">Ready to focus?</p>
+
+    <div class="timer-buttons">
+
+        <button onclick="startTimer()">Start</button>
+
+        <button onclick="pauseTimer()">Pause</button>
+
+        <button onclick="resetTimer()">Reset</button>
+
+    </div>
+
+    <p id="studySessionMessage"></p>
+
+</div>
+
+<!-- DAILY PROGRESS TRACKER -->
+
+<div class="content-box">
+    <h2>Daily Progress Tracker 📊</h2>
+
+    <h3>Assignment Progress</h3>
+    <p id="assignmentProgress">0% completed</p>
+
+    <div class="progress-bar">
+        <div id="assignmentProgressBar"
+             class="progress-fill"
+             style="width: 0%">
+        </div>
+    </div>
+
+    <h3>Daily Study Goal</h3>
+
+    <p>Set your daily study goal (in minutes):</p>
+
+    <input type="number" id="studyGoal"
+           placeholder="Enter minutes (e.g. 120)"
+           min="1">
+
+    <button onclick="saveStudyGoal()">Save Goal</button>
+
+    <p id="studyGoalText">No study goal set.</p>
+
+    <div class="progress-bar">
+        <div id="studyGoalBar"
+             class="progress-fill"
+             style="width: 0%">
+        </div>
+    </div>
+</div>
+ 
+
+
+<!-- Upcoming Deadlines -->
+<div class="content-box">
+
+    <h2>Upcoming Deadlines 📅</h2>
+
+    <div id="upcomingDeadlines">
+        <p>No upcoming deadlines.</p>
+    </div>
+
+</div>
+
+<!-- CALENDAR VIEW -->
+
+<div class="content-box calendar-box">
+
+    <h2>Assignment Calendar 📅</h2>
+
+    <div class="calendar-header">
+        <button onclick="changeMonth(-1)">❮</button>
+
+        <h3 id="calendarMonth"></h3>
+
+        <button onclick="changeMonth(1)">❯</button>
+    </div>
+
+    <div class="calendar-grid" id="calendarDays"></div>
+
+    <h3>Selected Date Assignments</h3>
+
+    <div id="selectedDateTasks">
+        <p>Select a date to view assignments.</p>
+    </div>
+
+</div>
+
+
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            Made for better learning and productivity ✨
+        </footer>
+
+<!-- NOTES MANAGER -->
+
+<div class="content-box notes-box">
+
+    <h2>My Study Notes 📝</h2>
+
+    <input
+        type="text"
+        id="noteTitle"
+        placeholder="Enter note title"
+    >
+
+    <input
+        type="text"
+        id="noteSubject"
+        placeholder="Enter subject name"
+    >
+
+    <textarea
+        id="noteContent"
+        placeholder="Write your notes here..."
+        rows="5"
+    ></textarea> 
+
+    <button onclick="addNote()">Save Note</button>
+
+<input
+    type="text"
+    id="noteSearch"
+    placeholder="Search notes by title or subject..."
+    oninput="displayNotes()"
+>
+
+
+    <h3>Saved Notes</h3>
+
+    <div id="notesList">
+        <p>No notes saved yet.</p>
+    </div>
+
+</div>
+
+<!-- ABOUT PROJECT SECTION -->
+<section class="about-project" id="about">
+    <h2>About This Project</h2>
+
+    <p>
+        Student Productivity Dashboard is a web-based application
+        designed to help students manage assignments, track attendance,
+        organize study sessions and monitor their daily productivity.
+    </p>
+
+    <h3>Technologies Used</h3>
+
+    <div class="tech-tags">
+        <span>HTML5</span>
+        <span>CSS3</span>
+        <span>JavaScript</span>
+        <span>Local Storage</span>
+    </div>
+
+    <p class="project-footer">
+        Created as a BCA portfolio project.
+    </p>
+</section>
+
+
+
+    </main>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
