@@ -1,5 +1,8 @@
 # Student Productivity Dashboard
-
+![Student Productivity Dashboard](dashboard-preview1.png.png)
+![Student Productivity Dashboard](dashboard-preview2.png.png)
+![Student Productivity Dashboard](dashboard-preview3.png.png)
+![Student Productivity Dashboard](dashboard-preview4.png.png)
 A web-based productivity application designed to help students organize their academic activities and manage their daily study routine.
 
 ## About the Project
